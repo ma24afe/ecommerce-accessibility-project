@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vogue & Valor | Premium Apparel</title>
+
+    <style>
+        :root {
+            --accent: #c5a059;
+            --muted: #52525b;
+            --bg: #ffffff;
+        }
+
+        *:focus {
+            outline: 3px solid #000;
+            outline-offset: 2px;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            color: #18181b;
+            line-height: 1.6;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f4f4f5;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 50;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            transition: 0.3s;
+        }
+
+        .nav-item:hover {
+            color: #000;
+        }
+
+        .hero {
+            height: 70vh;
+            background: #fdfcf7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 60px 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 0 5%;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            position: relative;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px 0;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .footer {
+            background: #18181b;
+            color: #d4d4d8;
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            font-size: 0.9rem;
+        }
+
+        .footer h2 {
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .footer a {
+            color: #f4c36b;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: #fff;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .close-trigger {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .btn-black {
+            background: #000;
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e4e4e7;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        .ghost-coupon {
+            opacity: 0;
+            padding: 10px;
+            border: 1px dashed var(--accent);
+            margin-top: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .ghost-coupon:focus-within {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-inventory" class="skip-link">Skip to Inventory</a>
+
+    <header>
+
+        <button class="logo" onclick="location.reload()">
+            VOGUE & VALOR
+        </button>
+
+        <nav class="nav-links">
+
+            <button class="nav-item" onclick="openMod('cart')">
+                Bag (0)
+            </button>
+
+            <button class="nav-item" onclick="openMod('size')">
+                Size Guide
+            </button>
+
+            <button class="nav-item" onclick="openMod('auth')">
+                Account
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main id="main-inventory">
+
+        <section class="hero">
+
+            <div>
+
+                <h1>The Equinox Collection</h1>
+
+                <p>
+                    Timeless silhouettes crafted from sustainably sourced Italian silk.
+                    Discover the intersection of comfort and high-fashion utility.
+                </p>
+
+                <button
+                    class="btn-black"
+                    style="width:auto;"
+                    onclick="document.getElementById('main-inventory').scrollIntoView();"
+                >
+                    Shop Collection
+                </button>
+
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Featured Curations</h2>
+
+        <div class="grid">
+
+            <article class="product-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1539109132382-381bb3f1c2b5?auto=format&fit=crop&w=400&q=80"
+                    alt="Model wearing black midnight trench coat"
+                >
+
+                <div class="product-info">
+                    <span>Midnight Trench</span><br>
+                    <span class="price">$890.00</span>
+                </div>
+
+            </article>
+
+            <article class="product-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80"
+                    alt="Ivory pleated trousers fashion product"
+                >
+
+                <div class="product-info">
+                    <span>Ivory Pleated Trouser</span><br>
+                    <span class="price">$450.00</span>
+                </div>
+
+            </article>
+
+            <article class="product-card">
+
+                <button
+                    aria-label="Request custom order"
+                    style="width:100%; height:400px; background:#f9f9f9; border:none; cursor:pointer;"
+                >
+
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#52525b">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+
+                </button>
+
+                <div class="product-info">
+                    <span>Request Custom Order</span>
+                </div>
+
+            </article>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <section>
+
+            <h2>Boutique Info</h2>
+
+            <p>
+                1244 Madison Ave, New York
+                <br>
+                Monday - Friday: 10am - 7pm
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Support</h2>
+
+            <p>
+                For return policies,
+                <a href="#">click here</a>.
+            </p>
+
+            <p>
+                For shipping updates,
+                <a href="#">read more</a>.
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Newsletter</h2>
+
+            <div class="ghost-coupon">
+
+                <p style="color: var(--accent); margin: 0;">
+                    SECRET_CODE: VOGUE2026
+                </p>
+
+                <button style="font-size:0.6rem; padding:5px;">
+                    Copy
+                </button>
+
+            </div>
+
+        </section>
+
+    </footer>
+
+    <div id="mod-cart" class="modal-overlay">
+
+        <div class="modal-box">
+
+            <button
+                class="close-trigger"
+                onclick="cls()"
+                aria-label="Close cart modal"
+            >
+                ✕
+            </button>
+
+            <h2>Your Selection</h2>
+
+            <div style="border-top:1px solid #eee; padding:20px 0;">
+
+                <p style="color: var(--muted);">
+                    Your bag is currently empty.
+                </p>
+
+                <label for="promo">
+                    Gift Card or Promo Code
+                </label>
+
+                <input
+                    type="text"
+                    id="promo"
+                    placeholder="Enter code"
+                >
+
+            </div>
+
+            <button class="btn-black" onclick="cls()">
+                Proceed to Secure Pay
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="mod-size" class="modal-overlay">
+
+        <div class="modal-box">
+
+            <button
+                class="close-trigger"
+                onclick="cls()"
+                aria-label="Close size guide modal"
+            >
+                ✕
+            </button>
+
+            <h2>Fit Consultant</h2>
+
+            <div style="margin:20px 0;">
+
+                <label for="usr-height">
+                    Your Height (cm)
+                </label>
+
+                <input
+                    type="text"
+                    id="usr-height"
+                    placeholder="180"
+                >
+
+                <label for="usr-weight">
+                    Your Weight (kg)
+                </label>
+
+                <input
+                    type="text"
+                    id="usr-weight"
+                    placeholder="75"
+                >
+
+            </div>
+
+            <button class="btn-black" onclick="cls()">
+                Calculate My Fit
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="mod-auth" class="modal-overlay">
+
+        <div class="modal-box">
+
+            <button
+                class="close-trigger"
+                onclick="cls()"
+                aria-label="Close login modal"
+            >
+                ✕
+            </button>
+
+            <h2>Client Login</h2>
+
+            <div style="margin-bottom:1rem;">
+
+                <label>
+                    <input type="checkbox" style="width:auto;">
+                    Remember this device
+                </label>
+
+            </div>
+
+            <p
+                style="color: var(--accent); font-size:0.8rem; text-align:center;"
+            >
+                Identity Server Status: Ready
+            </p>
+
+            <button class="btn-black" onclick="cls()">
+                Sign In
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function openMod(id) {
+            document.getElementById('mod-' + id).style.display = 'flex';
+        }
+
+        function cls() {
+            document.querySelectorAll('.modal-overlay')
+                .forEach(m => m.style.display = 'none');
+        }
+
+    </script>
+
+</body>
+</html>
